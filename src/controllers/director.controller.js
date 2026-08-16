@@ -82,7 +82,7 @@ const actualizarDirector = async (req, res, next) => {
 
 const eliminarDirector = async (req, res, next) => {
   try {
-    const director = await Director.findByIdAndDelete(req.params.id);
+    const director = await Director.findById(req.params.id);
 
     if (!director) {
       return res.status(404).json({
@@ -90,6 +90,21 @@ const eliminarDirector = async (req, res, next) => {
         message: 'Director no encontrado'
       });
     }
+
+    const estaEnUso = await verificarUsoEnMedia(
+      'director',
+      req.params.id
+    );
+
+    if (estaEnUso) {
+      return res.status(409).json({
+        ok: false,
+        message:
+          'No se puede eliminar el director porque está asociado a una producción'
+      });
+    }
+
+    await director.deleteOne();
 
     res.status(200).json({
       ok: true,

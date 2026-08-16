@@ -1,0 +1,2025 @@
+{
+  "info": {
+    "_postman_id": "4b1abf02-b99b-4fd4-ae43-ed6a86b3413f",
+    "name": "IU Digital - API Películas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57465248",
+    "_collection_link": "https://go.postman.co/collection/57465248-4b1abf02-b99b-4fd4-ae43-ed6a86b3413f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Géneros",
+      "item": [
+        {
+          "name": "01 - Crear género",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Género creado correctamente - 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "const respuesta = pm.response.json();\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"idGenero\", respuesta.data._id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Ciencia ficción\",\r\n  \"estado\": \"Activo\",\r\n  \"descripcion\": \"Producciones basadas en conceptos científicos, tecnológicos, espaciales o futuristas.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/generos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "generos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Obtener género por ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Género consultado correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/generos/{{idGenero}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "generos",
+                "{{idGenero}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 - Actualizar género",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Género actualizado correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Aventura y exploración\",\r\n  \"descripcion\": \"Producciones centradas en viajes, exploración y grandes desafíos.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/generos/{{idGenero}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "generos",
+                "{{idGenero}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Listar géneros",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Listado de géneros correcto - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La respuesta contiene un arreglo de géneros\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.data).to.be.an(\"array\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/generos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "generos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Eliminar género",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Género eliminado correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La API confirma la eliminación\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.ok).to.eql(true);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/generos/{{idGenero}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "generos",
+                "{{idGenero}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Directores",
+      "item": [
+        {
+          "name": "01 - Crear director",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Director creado correctamente - 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "const respuesta = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idDirector\", respuesta.data._id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombres\": \"Denis Villeneuve\",\r\n  \"estado\": \"Activo\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/directores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "directores"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Obtener director por ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Director consultado correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/directores/{{idDirector}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "directores",
+                "{{idDirector}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 - Actualizar director",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Director actualizado correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombres\": \"Denis Villeneuve - Director\",\r\n  \"estado\": \"Activo\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/directores/{{idDirector}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "directores",
+                "{{idDirector}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Listar directores",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Listado de directores correcto - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La respuesta contiene un arreglo de directores\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.data).to.be.an(\"array\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/directores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "directores"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Eliminar director",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Director eliminado correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La API confirma la eliminación\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.ok).to.eql(true);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/directores/{{idDirector}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "directores",
+                "{{idDirector}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - Productoras",
+      "item": [
+        {
+          "name": "01 - Crear productora",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Productora creada correctamente - 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "const respuesta = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idProductora\", respuesta.data._id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Legendary Pictures\",\r\n  \"estado\": \"Activo\",\r\n  \"slogan\": \"Great stories deserve great filmmaking\",\r\n  \"descripcion\": \"Productora de cine y televisión.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/productoras",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productoras"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Obtener productora por ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Productora consultada correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productoras/{{idProductora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productoras",
+                "{{idProductora}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 - Actualizar productora",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"slogan\": \"Great stories deserve great cinema\",\r\n  \"descripcion\": \"Productora internacional de cine y televisión.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/productoras/{{idProductora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productoras",
+                "{{idProductora}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Listar productoras",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Listado de productoras correcto - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La respuesta contiene un arreglo de productoras\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.data).to.be.an(\"array\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productoras",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productoras"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Eliminar productora",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productoras/{{idProductora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productoras",
+                "{{idProductora}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 - Tipos",
+      "item": [
+        {
+          "name": "01 - Crear tipo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Tipo creado correctamente - 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "const respuesta = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idTipo\", respuesta.data._id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Documental\",\r\n  \"descripcion\": \"Producción audiovisual de carácter documental.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tipos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tipos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Obtener tipo por ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Tipo consultado correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tipos/{{idTipo}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tipos",
+                "{{idTipo}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 - Actualizar tipo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Tipo actualizado correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Película\",\r\n  \"descripcion\": \"Producción audiovisual cinematográfica.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tipos/{{idTipoMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tipos",
+                "{{idTipoMedia}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Listar tipos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Listado de tipos correcto - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const respuesta = pm.response.json();\r",
+                  "\r",
+                  "const tipoPelicula = respuesta.data.find(item => {\r",
+                  "    const nombre = String(item.nombre || \"\").toLowerCase().trim();\r",
+                  "\r",
+                  "    // Funciona incluso si \"Película\" quedó como \"Pel�cula\"\r",
+                  "    return nombre.startsWith(\"pel\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.expect(\r",
+                  "    tipoPelicula,\r",
+                  "    \"Debe existir un tipo cuyo nombre empiece por Pel\"\r",
+                  ").to.exist;\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"idTipoMedia\", tipoPelicula._id);\r",
+                  "\r",
+                  "console.log(\"TIPO ENCONTRADO:\", tipoPelicula);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tipos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tipos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Eliminar tipo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Tipo eliminado correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La API confirma la eliminación\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.ok).to.eql(true);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tipos/{{idTipo}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tipos",
+                "{{idTipo}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 - Media",
+      "item": [
+        {
+          "name": "00.1 - Preparar género",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Géneros disponibles - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const respuesta = pm.response.json();\r",
+                  "\r",
+                  "const normalizar = (texto) =>\r",
+                  "    texto\r",
+                  "        .normalize(\"NFD\")\r",
+                  "        .replace(/[\\u0300-\\u036f]/g, \"\")\r",
+                  "        .toLowerCase()\r",
+                  "        .trim();\r",
+                  "\r",
+                  "const genero = respuesta.data.find(\r",
+                  "    item =>\r",
+                  "        normalizar(item.nombre) === \"ciencia ficcion\" &&\r",
+                  "        item.estado === \"Activo\"\r",
+                  ");\r",
+                  "\r",
+                  "pm.expect(\r",
+                  "    genero,\r",
+                  "    \"Debe existir el género Ciencia ficción en estado Activo\"\r",
+                  ").to.exist;\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"idGeneroMedia\", genero._id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/generos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "generos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "00.2 - Preparar director",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Directores disponibles - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const respuesta = pm.response.json();\r",
+                  "\r",
+                  "const director =\r",
+                  "    respuesta.data.find(\r",
+                  "        item =>\r",
+                  "            item.nombres.toLowerCase().includes(\"nolan\")\r",
+                  "            && item.estado === \"Activo\"\r",
+                  "    )\r",
+                  "    || respuesta.data.find(\r",
+                  "        item => item.estado === \"Activo\"\r",
+                  "    );\r",
+                  "\r",
+                  "pm.expect(director, \"Debe existir al menos un director activo\").to.exist;\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"idDirectorMedia\", director._id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/directores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "directores"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "00.3 - Preparar productora",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Productoras disponibles - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const respuesta = pm.response.json();\r",
+                  "\r",
+                  "const productora =\r",
+                  "    respuesta.data.find(\r",
+                  "        item => item.nombre === \"Warner Bros.\" && item.estado === \"Activo\"\r",
+                  "    )\r",
+                  "    || respuesta.data.find(\r",
+                  "        item => item.estado === \"Activo\"\r",
+                  "    );\r",
+                  "\r",
+                  "pm.expect(productora, \"Debe existir al menos una productora activa\").to.exist;\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"idProductoraMedia\", productora._id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productoras",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productoras"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "00.4 - Preparar tipo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Tipos disponibles - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const respuesta = pm.response.json();\r",
+                  "\r",
+                  "const tipo = respuesta.data.find(item =>\r",
+                  "    String(item.nombre || \"\")\r",
+                  "        .toLowerCase()\r",
+                  "        .trim()\r",
+                  "        .startsWith(\"pel\")\r",
+                  ");\r",
+                  "\r",
+                  "pm.expect(\r",
+                  "    tipo,\r",
+                  "    \"Debe existir el tipo Película\"\r",
+                  ").to.exist;\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"idTipoMedia\", tipo._id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tipos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tipos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01 - Crear Media",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Media creada correctamente - 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "const respuesta = pm.response.json();\r",
+                  "\r",
+                  "pm.expect(respuesta.ok).to.eql(true);\r",
+                  "pm.expect(respuesta.data.genero).to.be.an(\"object\");\r",
+                  "pm.expect(respuesta.data.director).to.be.an(\"object\");\r",
+                  "pm.expect(respuesta.data.productora).to.be.an(\"object\");\r",
+                  "pm.expect(respuesta.data.tipo).to.be.an(\"object\");\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"idMedia\", respuesta.data._id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"serial\": \"POSTMAN-MOV-001\",\r\n  \"titulo\": \"Blade Runner 2049\",\r\n  \"sinopsis\": \"Un nuevo blade runner descubre un secreto que puede alterar el futuro de la humanidad.\",\r\n  \"url\": \"https://example.com/postman/blade-runner-2049\",\r\n  \"imagen\": \"https://example.com/images/blade-runner-2049.jpg\",\r\n  \"anioEstreno\": 2017,\r\n  \"genero\": \"{{idGeneroMedia}}\",\r\n  \"director\": \"{{idDirectorMedia}}\",\r\n  \"productora\": \"{{idProductoraMedia}}\",\r\n  \"tipo\": \"{{idTipoMedia}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/media",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "media"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Obtener Media por ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Media consultada correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const respuesta = pm.response.json();\r",
+                  "\r",
+                  "pm.expect(respuesta.data.genero).to.be.an(\"object\");\r",
+                  "pm.expect(respuesta.data.director).to.be.an(\"object\");\r",
+                  "pm.expect(respuesta.data.productora).to.be.an(\"object\");\r",
+                  "pm.expect(respuesta.data.tipo).to.be.an(\"object\");\r",
+                  "\r",
+                  "pm.collectionVariables.set(\r",
+                  "    \"idGeneroMedia\",\r",
+                  "    respuesta.data.genero._id\r",
+                  ");\r",
+                  "\r",
+                  "pm.collectionVariables.set(\r",
+                  "    \"idDirectorMedia\",\r",
+                  "    respuesta.data.director._id\r",
+                  ");\r",
+                  "\r",
+                  "pm.collectionVariables.set(\r",
+                  "    \"idProductoraMedia\",\r",
+                  "    respuesta.data.productora._id\r",
+                  ");\r",
+                  "\r",
+                  "pm.collectionVariables.set(\r",
+                  "    \"idTipoMedia\",\r",
+                  "    respuesta.data.tipo._id\r",
+                  ");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/media/{{idMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "media",
+                "{{idMedia}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 - Actualizar Media",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Media actualizada correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const respuesta = pm.response.json();\r",
+                  "\r",
+                  "pm.expect(respuesta.ok).to.eql(true);\r",
+                  "pm.expect(respuesta.data.titulo).to.eql(\"Blade Runner 2049\");\r",
+                  "\r",
+                  "pm.expect(respuesta.data.genero).to.be.an(\"object\");\r",
+                  "pm.expect(respuesta.data.director).to.be.an(\"object\");\r",
+                  "pm.expect(respuesta.data.productora).to.be.an(\"object\");\r",
+                  "pm.expect(respuesta.data.tipo).to.be.an(\"object\");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"titulo\": \"Blade Runner 2049\",\r\n  \"sinopsis\": \"Un blade runner descubre un secreto que puede alterar el futuro de la humanidad.\",\r\n  \"genero\": \"{{idGeneroMedia}}\",\r\n  \"director\": \"{{idDirectorMedia}}\",\r\n  \"productora\": \"{{idProductoraMedia}}\",\r\n  \"tipo\": \"{{idTipoMedia}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/media/{{idMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "media",
+                "{{idMedia}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Listar Media",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Listado de Media correcto - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La respuesta contiene un arreglo de producciones\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.data).to.be.an(\"array\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/media",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "media"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 - Validaciones",
+      "item": [
+        {
+          "name": "01 - Rechazar serial duplicado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Serial duplicado rechazado - 409\", function () {\r",
+                  "    pm.response.to.have.status(409);\r",
+                  "});\r",
+                  "\r",
+                  "const respuesta = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"La API reporta conflicto\", function () {\r",
+                  "    pm.expect(respuesta.ok).to.eql(false);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"serial\": \"POSTMAN-MOV-001\",\r\n  \"titulo\": \"Prueba serial duplicado\",\r\n  \"sinopsis\": \"Esta producción debe ser rechazada.\",\r\n  \"url\": \"https://example.com/validaciones/serial-duplicado\",\r\n  \"imagen\": \"https://example.com/images/serial-duplicado.jpg\",\r\n  \"anioEstreno\": 2024,\r\n  \"genero\": \"{{idGeneroMedia}}\",\r\n  \"director\": \"{{idDirectorMedia}}\",\r\n  \"productora\": \"{{idProductoraMedia}}\",\r\n  \"tipo\": \"{{idTipoMedia}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/media",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "media"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Rechazar URL duplicada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"URL duplicada rechazada - 409\", function () {\r",
+                  "    pm.response.to.have.status(409);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La API reporta conflicto\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.ok).to.eql(false);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"serial\": \"POSTMAN-DUP-URL-001\",\r\n  \"titulo\": \"Prueba URL duplicada\",\r\n  \"sinopsis\": \"Esta producción debe ser rechazada.\",\r\n  \"url\": \"https://example.com/postman/blade-runner-2049\",\r\n  \"imagen\": \"https://example.com/images/url-duplicada.jpg\",\r\n  \"anioEstreno\": 2024,\r\n  \"genero\": \"{{idGeneroMedia}}\",\r\n  \"director\": \"{{idDirectorMedia}}\",\r\n  \"productora\": \"{{idProductoraMedia}}\",\r\n  \"tipo\": \"{{idTipoMedia}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/media",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "media"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03.1 - Desactivar género",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Género desactivado - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"estado\": \"Inactivo\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/generos/{{idGeneroMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "generos",
+                "{{idGeneroMedia}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03.2 - Rechazar género inactivo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Media rechazada por género inactivo - 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La API rechaza la operación\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.ok).to.eql(false);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"serial\": \"TEST-GENERO-INACTIVO\",\r\n  \"titulo\": \"Prueba género inactivo\",\r\n  \"sinopsis\": \"Esta producción debe ser rechazada.\",\r\n  \"url\": \"https://example.com/validaciones/genero-inactivo\",\r\n  \"imagen\": \"https://example.com/images/genero-inactivo.jpg\",\r\n  \"anioEstreno\": 2024,\r\n  \"genero\": \"{{idGeneroMedia}}\",\r\n  \"director\": \"{{idDirectorMedia}}\",\r\n  \"productora\": \"{{idProductoraMedia}}\",\r\n  \"tipo\": \"{{idTipoMedia}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/media",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "media"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03.3 - Reactivar género",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Género reactivado correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"El género volvió a estar activo\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.data.estado).to.eql(\"Activo\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"estado\": \"Activo\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/generos/{{idGeneroMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "generos",
+                "{{idGeneroMedia}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04.1 - Desactivar director",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Director desactivado correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"El director quedó inactivo\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.data.estado).to.eql(\"Inactivo\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"estado\": \"Inactivo\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/directores/{{idDirectorMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "directores",
+                "{{idDirectorMedia}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04.2 - Rechazar director inactivo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Media rechazada por director inactivo - 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La API rechaza la operación\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.ok).to.eql(false);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"serial\": \"TEST-DIRECTOR-INACTIVO\",\r\n  \"titulo\": \"Prueba director inactivo\",\r\n  \"sinopsis\": \"Esta producción debe ser rechazada.\",\r\n  \"url\": \"https://example.com/validaciones/director-inactivo\",\r\n  \"imagen\": \"https://example.com/images/director-inactivo.jpg\",\r\n  \"anioEstreno\": 2024,\r\n  \"genero\": \"{{idGeneroMedia}}\",\r\n  \"director\": \"{{idDirectorMedia}}\",\r\n  \"productora\": \"{{idProductoraMedia}}\",\r\n  \"tipo\": \"{{idTipoMedia}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/media",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "media"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04.3 - Reactivar director",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Director reactivado correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"El director volvió a estar activo\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.data.estado).to.eql(\"Activo\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"estado\": \"Activo\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/directores/{{idDirectorMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "directores",
+                "{{idDirectorMedia}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05.1 - Desactivar productora",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Productora desactivada correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La productora quedó inactiva\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.data.estado).to.eql(\"Inactivo\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"estado\": \"Inactivo\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/productoras/{{idProductoraMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productoras",
+                "{{idProductoraMedia}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05.2 - Rechazar productora inactiva",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Media rechazada por productora inactiva - 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La API rechaza la operación\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.ok).to.eql(false);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"serial\": \"TEST-PRODUCTORA-INACTIVA\",\r\n  \"titulo\": \"Prueba productora inactiva\",\r\n  \"sinopsis\": \"Esta producción debe ser rechazada.\",\r\n  \"url\": \"https://example.com/validaciones/productora-inactiva\",\r\n  \"imagen\": \"https://example.com/images/productora-inactiva.jpg\",\r\n  \"anioEstreno\": 2024,\r\n  \"genero\": \"{{idGeneroMedia}}\",\r\n  \"director\": \"{{idDirectorMedia}}\",\r\n  \"productora\": \"{{idProductoraMedia}}\",\r\n  \"tipo\": \"{{idTipoMedia}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/media",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "media"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05.3 - Reactivar productora",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Productora reactivada correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La productora volvió a estar activa\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.data.estado).to.eql(\"Activo\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"estado\": \"Activo\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/productoras/{{idProductoraMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productoras",
+                "{{idProductoraMedia}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Proteger género en uso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Género en uso protegido - 409\", function () {\r",
+                  "    pm.response.to.have.status(409);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La API impide eliminar el género\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.ok).to.eql(false);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/generos/{{idGeneroMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "generos",
+                "{{idGeneroMedia}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 - Proteger director en uso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Director en uso protegido - 409\", function () {\r",
+                  "    pm.response.to.have.status(409);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La API impide eliminar el director\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.ok).to.eql(false);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/directores/{{idDirectorMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "directores",
+                "{{idDirectorMedia}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 - Proteger productora en uso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Productora en uso protegida - 409\", function () {\r",
+                  "    pm.response.to.have.status(409);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La API impide eliminar la productora\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.ok).to.eql(false);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productoras/{{idProductoraMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productoras",
+                "{{idProductoraMedia}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 - Proteger tipo en uso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Tipo en uso protegido - 409\", function () {\r",
+                  "    pm.response.to.have.status(409);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La API impide eliminar el tipo\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "    pm.expect(respuesta.ok).to.eql(false);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tipos/{{idTipoMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tipos",
+                "{{idTipoMedia}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "07 - Limpieza",
+      "item": [
+        {
+          "name": "01 - Eliminar Media",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Media eliminada correctamente - 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La API confirma la eliminación\", function () {\r",
+                  "    const respuesta = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(respuesta.ok).to.eql(true);\r",
+                  "    pm.expect(respuesta.message).to.include(\"eliminada\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/media/{{idMedia}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "media",
+                "{{idMedia}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "00 - Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "idGenero",
+      "value": ""
+    },
+    {
+      "key": "idDirector",
+      "value": ""
+    },
+    {
+      "key": "idProductora",
+      "value": ""
+    },
+    {
+      "key": "idTipo",
+      "value": ""
+    },
+    {
+      "key": "idGeneroMedia",
+      "value": ""
+    },
+    {
+      "key": "idDirectorMedia",
+      "value": ""
+    },
+    {
+      "key": "idProductoraMedia",
+      "value": ""
+    },
+    {
+      "key": "idTipoMedia",
+      "value": ""
+    },
+    {
+      "key": "idMedia",
+      "value": ""
+    }
+  ]
+}
