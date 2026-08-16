@@ -1,4 +1,5 @@
 const Tipo = require('../models/Tipo');
+const verificarUsoEnMedia = require('../helpers/verificarUsoEnMedia');
 
 const listarTipos = async (req, res, next) => {
   try {
@@ -81,7 +82,7 @@ const actualizarTipo = async (req, res, next) => {
 
 const eliminarTipo = async (req, res, next) => {
   try {
-    const tipo = await Tipo.findByIdAndDelete(req.params.id);
+    const tipo = await Tipo.findById(req.params.id);
 
     if (!tipo) {
       return res.status(404).json({
@@ -89,6 +90,21 @@ const eliminarTipo = async (req, res, next) => {
         message: 'Tipo no encontrado'
       });
     }
+
+    const estaEnUso = await verificarUsoEnMedia(
+      'tipo',
+      req.params.id
+    );
+
+    if (estaEnUso) {
+      return res.status(409).json({
+        ok: false,
+        message:
+          'No se puede eliminar el tipo porque está asociado a una producción'
+      });
+    }
+
+    await tipo.deleteOne();
 
     res.status(200).json({
       ok: true,

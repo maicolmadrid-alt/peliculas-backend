@@ -1,4 +1,5 @@
 const Genero = require('../models/Genero');
+const verificarUsoEnMedia = require('../helpers/verificarUsoEnMedia');
 
 const listarGeneros = async (req, res, next) => {
   try {
@@ -82,7 +83,7 @@ const actualizarGenero = async (req, res, next) => {
 
 const eliminarGenero = async (req, res, next) => {
   try {
-    const genero = await Genero.findByIdAndDelete(req.params.id);
+    const genero = await Genero.findById(req.params.id);
 
     if (!genero) {
       return res.status(404).json({
@@ -90,6 +91,21 @@ const eliminarGenero = async (req, res, next) => {
         message: 'Género no encontrado'
       });
     }
+
+    const estaEnUso = await verificarUsoEnMedia(
+      'genero',
+      req.params.id
+    );
+
+    if (estaEnUso) {
+      return res.status(409).json({
+        ok: false,
+        message:
+          'No se puede eliminar el género porque está asociado a una producción'
+      });
+    }
+
+    await genero.deleteOne();
 
     res.status(200).json({
       ok: true,

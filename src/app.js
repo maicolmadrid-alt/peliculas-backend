@@ -3,6 +3,7 @@ const cors = require('cors');
 const directorRoutes = require('./routes/director.routes');
 const productoraRoutes = require('./routes/productora.routes');
 const tipoRoutes = require('./routes/tipo.routes');
+const mediaRoutes = require('./routes/media.routes');
 
 const generoRoutes = require('./routes/genero.routes');
 const errorHandler = require('./middlewares/error.middleware');
@@ -23,6 +24,7 @@ app.use('/api/generos', generoRoutes);
 app.use('/api/directores', directorRoutes);
 app.use('/api/productoras', productoraRoutes);
 app.use('/api/tipos', tipoRoutes);
+app.use('/api/media', mediaRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

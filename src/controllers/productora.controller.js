@@ -1,4 +1,5 @@
 const Productora = require('../models/Productora');
+const verificarUsoEnMedia = require('../helpers/verificarUsoEnMedia');
 
 const listarProductoras = async (req, res, next) => {
   try {
@@ -83,7 +84,7 @@ const actualizarProductora = async (req, res, next) => {
 
 const eliminarProductora = async (req, res, next) => {
   try {
-    const productora = await Productora.findByIdAndDelete(req.params.id);
+    const productora = await Productora.findById(req.params.id);
 
     if (!productora) {
       return res.status(404).json({
@@ -91,6 +92,21 @@ const eliminarProductora = async (req, res, next) => {
         message: 'Productora no encontrada'
       });
     }
+
+    const estaEnUso = await verificarUsoEnMedia(
+      'productora',
+      req.params.id
+    );
+
+    if (estaEnUso) {
+      return res.status(409).json({
+        ok: false,
+        message:
+          'No se puede eliminar la productora porque está asociada a una producción'
+      });
+    }
+
+    await productora.deleteOne();
 
     res.status(200).json({
       ok: true,
