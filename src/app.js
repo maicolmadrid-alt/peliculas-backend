@@ -1,18 +1,30 @@
 const express = require('express');
 const cors = require('cors');
 
+const generoRoutes = require('./routes/genero.routes');
+const errorHandler = require('./middlewares/error.middleware');
+
 const app = express();
 
-// Middlewares globales
 app.use(cors());
 app.use(express.json());
 
-// Ruta de prueba para verificar que la API funciona
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     ok: true,
     message: 'API de películas funcionando'
   });
 });
+
+app.use('/api/generos', generoRoutes);
+
+app.use((req, res) => {
+  res.status(404).json({
+    ok: false,
+    message: 'Ruta no encontrada'
+  });
+});
+
+app.use(errorHandler);
 
 module.exports = app;
