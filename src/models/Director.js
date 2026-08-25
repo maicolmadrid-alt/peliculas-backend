@@ -27,4 +27,15 @@ const directorSchema = new Schema(
   }
 );
 
+directorSchema.index(
+  { nombres: 1 },
+  {
+    unique: true,
+    collation: {
+      locale: 'es',
+      strength: 2,
+    },
+  }
+)
+
 module.exports = model('Director', directorSchema);

@@ -20,10 +20,11 @@ const errorHandler = (error, req, res, next) => {
   }
 
   if (error.code === 11000) {
+    const campo = Object.keys(error.keyPattern || {})[0] || 'valor';
+
     return res.status(409).json({
       ok: false,
-      message: 'Ya existe un registro con uno de los valores únicos enviados',
-      fields: Object.keys(error.keyPattern || {})
+      message: `Ya existe un registro con el mismo ${campo}.`
     });
   }
 

@@ -33,4 +33,14 @@ const generoSchema = new Schema(
   }
 );
 
+generoSchema.index(
+  { nombre: 1 },
+  {
+    unique: true,
+    collation: {
+      locale: 'es',
+      strength: 2,
+    },
+  }
+)
 module.exports = model('Genero', generoSchema);

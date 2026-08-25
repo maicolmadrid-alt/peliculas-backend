@@ -23,4 +23,15 @@ const tipoSchema = new Schema(
   }
 );
 
+tipoSchema.index(
+  { nombre: 1 },
+  {
+    unique: true,
+    collation: {
+      locale: 'es',
+      strength: 2,
+    },
+  }
+)
+
 module.exports = model('Tipo', tipoSchema);

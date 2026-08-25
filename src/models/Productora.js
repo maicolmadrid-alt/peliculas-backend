@@ -39,4 +39,15 @@ const productoraSchema = new Schema(
   }
 );
 
+productoraSchema.index(
+  { nombre: 1 },
+  {
+    unique: true,
+    collation: {
+      locale: 'es',
+      strength: 2,
+    },
+  }
+)
+
 module.exports = model('Productora', productoraSchema);
